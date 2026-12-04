@@ -7,8 +7,8 @@ Aplicativo Android nativo desenvolvido em Kotlin para a disciplina *Desenvolvime
   GRR20245121
 - *João Alberto François*  
   GRR20211640
-- *[Nome do integrante]*  
-  [GRR]
+- *Kauan Calegari*  
+  GRR20243595
 - *[Nome do integrante]*  
   [GRR]
 
