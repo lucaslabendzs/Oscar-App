@@ -18,7 +18,7 @@ import kotlin.jvm.java
 class MainActivity : AppCompatActivity() {
 
     // Mude para false assim que o servidor backend estiver rodando!
-    private val MODO_TESTE_SEM_SERVIDOR = true
+    private val MODO_TESTE_SEM_SERVIDOR = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -67,11 +67,7 @@ class MainActivity : AppCompatActivity() {
                         SessaoVotacao.tokenServidor = dados.token
                         irParaBoasVindas()
                     } else {
-                        Toast.makeText(
-                            this@MainActivity,
-                            "Usuário ou senha inválidos!",
-                            Toast.LENGTH_LONG
-                        ).show()
+                        response.mensagemDeErro("Usuário ou senha inválidos!")
                     }
                 } catch (e: Exception) {
                     Toast.makeText(

@@ -77,24 +77,24 @@ class ConfirmarVotoActivity : AppCompatActivity() {
                 try {
                     val request = VotoRequest(
                         usuarioId = SessaoVotacao.usuarioId,
-                        token = tokenDigitado,
+                        valorToken = tokenDigitado,
                         filmeId = filme.id,
                         diretorId = diretor.id
                     )
-
                     val response = RetrofitClient.api.registrarVoto(request)
-                    if (response.isSuccessful && response.body()?.sucesso == true) {
+                    if (response.isSuccessful) {
                         SessaoVotacao.votoConfirmado = true
                         atualizarTela()
                         mostrarAlerta(
                             "Voto Confirmado!",
-                            response.body()?.mensagem ?: "Seus votos foram registrados com sucesso na Academia!"
+                            response.body()?.string() ?: "Seus votos foram registrados com sucesso na Academia!"
                         )
                     } else {
                         btnEnviar.isEnabled = true
-                        val msgErro = response.body()?.mensagem
-                            ?: "Token inválido ou usuário já registrou voto anteriormente."
-                        mostrarAlerta("Falha na Confirmação", msgErro)
+                        mostrarAlerta(
+                            "Falha na Confirmação",
+                            response.mensagemDeErro("Token inválido ou usuário já registrou voto anteriormente.")
+                        )
                     }
                 } catch (e: Exception) {
                     btnEnviar.isEnabled = true
