@@ -9,8 +9,8 @@ Aplicativo Android nativo desenvolvido em Kotlin para a disciplina *Desenvolvime
   GRR20211640
 - *Kauan Calegari*  
   GRR20243595
-- *[Nome do integrante]*  
-  [GRR]
+- *Renan Teles de Oliveira*  
+  GRR20246258
 
 
 ## Funcionalidades
