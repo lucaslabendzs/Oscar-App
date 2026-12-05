@@ -102,7 +102,6 @@ class ConfirmarVotoActivity : AppCompatActivity() {
                         } ?: "Seus votos foram registrados com sucesso na Academia!"
 
                         mostrarAlerta("Voto Confirmado!", mensagem)
-                    }
 
                     } else {
                         // O servidor respondeu, mas recusou o voto (ex: token errado ou já votou antes)
