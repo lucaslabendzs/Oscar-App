@@ -87,13 +87,23 @@ class ConfirmarVotoActivity : AppCompatActivity() {
                     )
                     // Manda o voto pro servidor e espera a resposta
                     val response = RetrofitClient.api.registrarVoto(request)
+
                     if (response.isSuccessful) {
                         SessaoVotacao.votoConfirmado = true
                         atualizarTela()
-                        mostrarAlerta(
-                            "Voto Confirmado!",
-                            response.body()?.string() ?: "Seus votos foram registrados com sucesso na Academia!"
-                        )
+
+                        val textoBruto = response.body()?.string()
+                        val mensagem = try {
+                            org.json.JSONObject(textoBruto ?: "")
+                                .optString("mensagem", "")
+                                .ifBlank { null }
+                        } catch (e: Exception) {
+                            null
+                        } ?: "Seus votos foram registrados com sucesso na Academia!"
+
+                        mostrarAlerta("Voto Confirmado!", mensagem)
+                    }
+
                     } else {
                         // O servidor respondeu, mas recusou o voto (ex: token errado ou já votou antes)
                         btnEnviar.isEnabled = true
