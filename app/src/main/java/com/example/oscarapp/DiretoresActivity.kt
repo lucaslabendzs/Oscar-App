@@ -30,17 +30,19 @@ class DiretoresActivity : AppCompatActivity() {
         pbDiretores.visibility = View.VISIBLE
         lifecycleScope.launch {
             try {
+                // Busca a lista de diretores da API
                 listaDiretores = RetrofitClient.api.getDiretores()
                 rgDiretores.removeAllViews()
 
+                // Cria uma bolinha de seleção pra cada diretor que veio do servidor
                 listaDiretores.forEachIndexed { index, diretor ->
                     val rb = RadioButton(this@DiretoresActivity).apply {
-                        id = View.generateViewId()
+                        id = View.generateViewId() // Gera um ID único em tempo de execução
                         text = diretor.nome
                         textSize = 16f
                         setTextColor(Color.parseColor("#111827"))
                         setPadding(12, 24, 12, 24)
-                        tag = index
+                        tag = index // Guarda a posição dele na lista pra gente achar fácil depois
                     }
                     rgDiretores.addView(rb)
 
@@ -66,12 +68,14 @@ class DiretoresActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            // Pega o ID da bolinha marcada (se retornar -1, é porque não marcou ninguém)
             val selectedId = rgDiretores.checkedRadioButtonId
             if (selectedId == -1) {
                 Toast.makeText(this, "Selecione um diretor antes de registrar!", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
+            // Usa a tag que salvamos lá em cima pra descobrir qual diretor da lista foi escolhido
             val radioSelecionado = findViewById<RadioButton>(selectedId)
             val indice = radioSelecionado.tag as Int
             val diretorEscolhido = listaDiretores[indice]

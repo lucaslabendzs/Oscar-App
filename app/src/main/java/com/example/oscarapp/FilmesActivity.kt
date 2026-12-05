@@ -26,6 +26,7 @@ class FilmesActivity : AppCompatActivity() {
         val rvFilmes = findViewById<RecyclerView>(R.id.rvFilmes)
         val btnVoltar = findViewById<MaterialButton>(R.id.btnVoltarFilmes)
 
+        // Define que a lista (RecyclerView) vai rolar na vertical, um item embaixo do outro
         rvFilmes.layoutManager = LinearLayoutManager(this)
 
         btnVoltar.setOnClickListener { finish() }
@@ -33,8 +34,10 @@ class FilmesActivity : AppCompatActivity() {
         pbFilmes.visibility = View.VISIBLE
         lifecycleScope.launch {
             try {
+                // Busca os filmes na API e já pluga eles no Adapter junto com o que acontece ao clicar num card
                 val listaFilmes = RetrofitClient.api.getFilmes()
                 rvFilmes.adapter = FilmeAdapter(listaFilmes) { filmeSelecionado ->
+                    // Abre a tela de detalhes pendurando os dados do filme clicado na Intent
                     val intent = Intent(this@FilmesActivity, DetalhesFilmeActivity::class.java)
                     intent.putExtra("FILME_ID", filmeSelecionado.id)
                     intent.putExtra("FILME_NOME", filmeSelecionado.nome)

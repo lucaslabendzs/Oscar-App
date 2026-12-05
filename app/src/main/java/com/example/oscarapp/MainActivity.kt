@@ -17,7 +17,7 @@ import kotlin.jvm.java
 
 class MainActivity : AppCompatActivity() {
 
-    // Mude para false assim que o servidor backend estiver rodando!
+    // Chave liga/desliga pra conseguir testar o app mesmo quando o backend estiver desligado
     private val MODO_TESTE_SEM_SERVIDOR = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,6 +46,7 @@ class MainActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            // Se o modo teste estiver ligado, inventa um ID e um token aleatório e entra direto sem chamar a API
             if (MODO_TESTE_SEM_SERVIDOR) {
                 SessaoVotacao.limpar()
                 SessaoVotacao.usuarioId = 1
@@ -61,12 +62,14 @@ class MainActivity : AppCompatActivity() {
                 try {
                     val response = RetrofitClient.api.autenticar(LoginRequest(login, senha))
                     if (response.isSuccessful && response.body() != null) {
+                        // Pega os dados do servidor
                         val dados = response.body()!!
                         SessaoVotacao.limpar()
                         SessaoVotacao.usuarioId = dados.usuarioId
                         SessaoVotacao.tokenServidor = dados.token
                         irParaBoasVindas()
                     } else {
+
                         response.mensagemDeErro("Usuário ou senha inválidos!")
                     }
                 } catch (e: Exception) {
@@ -83,6 +86,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // Abre a tela de boas-vindas e mata a tela de login pro botão "Voltar" do celular não voltar pra cá
     private fun irParaBoasVindas() {
         val intent = Intent(this, BoasVindasActivity::class.java)
         startActivity(intent)

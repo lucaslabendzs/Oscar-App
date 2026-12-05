@@ -27,7 +27,7 @@ class DetalhesFilmeActivity : AppCompatActivity() {
 
         tvNome.text = nome
         tvGenero.text = "Gênero: $genero"
-
+        // Se veio o link da foto do pôster, usa a biblioteca Picasso pra baixar da internet e mostrar na tela
         if (foto.isNotBlank()) {
             Picasso.get()
                 .load(foto)

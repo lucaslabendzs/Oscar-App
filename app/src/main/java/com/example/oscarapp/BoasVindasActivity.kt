@@ -18,6 +18,8 @@ class BoasVindasActivity : AppCompatActivity() {
         val btnConfirmarVoto = findViewById<MaterialButton>(R.id.btnConfirmarVoto)
         val btnSair = findViewById<MaterialButton>(R.id.btnSair)
 
+
+        //pega o valor do token do servidor, converte para string e exibe na tela.
         tvTokenVotacao.text = SessaoVotacao.tokenServidor.toString()
 
         btnVotarFilme.setOnClickListener {

@@ -26,6 +26,7 @@ class ConfirmarVotoActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Puxa o desenho da tela  pra cá
         setContentView(R.layout.activity_confirmar_voto)
 
         tvStatusBloqueio = findViewById(R.id.tvStatusBloqueio)
@@ -41,6 +42,7 @@ class ConfirmarVotoActivity : AppCompatActivity() {
         btnVoltar.setOnClickListener { finish() }
 
         btnEnviar.setOnClickListener {
+            // Se o voto já foi enviado antes, não faz mais nada e para o clique aqui
             if (SessaoVotacao.votoConfirmado) return@setOnClickListener
 
             val filme = SessaoVotacao.filmeVotado
@@ -62,25 +64,28 @@ class ConfirmarVotoActivity : AppCompatActivity() {
                 etToken.requestFocus()
                 return@setOnClickListener
             }
-
+            // Tenta transformar o que foi digitado em número inteiro (se digitou letra, vira null)
             val tokenDigitado = tokenDigitadoStr.toIntOrNull()
             if (tokenDigitado == null || tokenDigitado !in 0..100) {
                 etToken.error = "O token deve ser um número entre 0 e 100"
                 etToken.requestFocus()
                 return@setOnClickListener
             }
-
+            // Agora mostra a rodinha carregando e trava o botão pra não clicar 2 vezes
             pbConfirmar.visibility = View.VISIBLE
             btnEnviar.isEnabled = false
 
+            // Abre uma tarefa em segundo plano pra falar com a internet sem travar a tela do celular
             lifecycleScope.launch {
                 try {
+                    // Monta o pacote de dados que a API espera receber
                     val request = VotoRequest(
                         usuarioId = SessaoVotacao.usuarioId,
                         valorToken = tokenDigitado,
                         filmeId = filme.id,
                         diretorId = diretor.id
                     )
+                    // Manda o voto pro servidor e espera a resposta
                     val response = RetrofitClient.api.registrarVoto(request)
                     if (response.isSuccessful) {
                         SessaoVotacao.votoConfirmado = true
@@ -90,6 +95,7 @@ class ConfirmarVotoActivity : AppCompatActivity() {
                             response.body()?.string() ?: "Seus votos foram registrados com sucesso na Academia!"
                         )
                     } else {
+                        // O servidor respondeu, mas recusou o voto (ex: token errado ou já votou antes)
                         btnEnviar.isEnabled = true
                         mostrarAlerta(
                             "Falha na Confirmação",
@@ -106,13 +112,16 @@ class ConfirmarVotoActivity : AppCompatActivity() {
         }
     }
 
+    // Função que preenche os textos da tela e trava tudo se o voto já estiver confirmado
     private fun atualizarTela() {
         val filme = SessaoVotacao.filmeVotado
         val diretor = SessaoVotacao.diretorVotado
 
+        // Se escolheu filme mostra nome e gênero, senão avisa que tá vazio
         tvResumoFilme.text = if (filme != null) "${filme.nome} (${filme.genero})" else "Nenhum filme selecionado"
         tvResumoDiretor.text = diretor?.nome ?: "Nenhum diretor selecionado"
 
+        // Se o voto já foi confirmado, deixa a tela toda bloqueada em modo "só leitura"
         if (SessaoVotacao.votoConfirmado) {
             tvStatusBloqueio.text = "Voto já confirmado! Edição bloqueada."
             tvStatusBloqueio.setTextColor(Color.parseColor("#059669"))
@@ -124,6 +133,7 @@ class ConfirmarVotoActivity : AppCompatActivity() {
         }
     }
 
+    // Função pronta só pra não ter que ficar repetindo código toda hora que precisar abrir um aviso na tela
     private fun mostrarAlerta(titulo: String, mensagem: String) {
         AlertDialog.Builder(this)
             .setTitle(titulo)
